@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>PixelLab | Image Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- NAVIGATION -->
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">PX</div>
+                <span>Pixel<span class="brand-highlight">Lab</span></span>
+            </div>
+            <div class="nav-tag">
+                CREATIVE IMAGE STUDIO
+            </div>
+        </header>
+
+        <!-- INTRODUCTION -->
+        <section class="hero">
+
+            <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+
+            <h1>
+                Make every pixel
+                <span>count.</span>
+            </h1>
+
+            <p class="hero-description">
+                Upload an image, experiment with filters, and create something unique.
+            </p>
+
+        </section>
+
+        <!-- IMAGE EDITOR -->
+        <main>
+
+            <section class="editor-layout">
+
+                <!-- IMAGE PREVIEW -->
+                <div class="panel preview-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Image Preview</h2>
+                            <p>Your image appears here.</p>
+                        </div>
+
+                        <span class="live-indicator">
+                            <span></span> LIVE PREVIEW
+                        </span>
+
+                    </div>
+
+
+                    <div class="canvas-stage">
+
+                        <canvas id="preview"></canvas>
+
+                    </div>
+
+
+                    <div class="preview-actions">
+
+                        <div class="upload-area">
+
+                            <label for="imageInput"
+                                   class="button primary-button">
+                                ↑ Upload Image
+                            </label>
+
+                            <input type="file" id="imageInput" accept="image/*">
+
+                        </div>
+
+                        <button id="restoreButton" class="button secondary-button">🔄 Restore</button>
+                        <button id="downloadButton" class="button secondary-button">↓ Download PNG</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATION PANEL -->
+                <aside class="panel info-panel" id="infoPanel">
+
+                    <p class="eyebrow">WORKFLOW</p>
+                    <h2>Pixel workspace</h2>
+                    <p class="info-description">
+                        Your image processing happens directly in the browser.
+                    </p>
+
+                    <div class="info-item">
+                        <span class="info-number">01</span>
+                        <div>
+                            <h3>Upload</h3>
+                            <p>Select your image.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-number">02</span>
+                        <div>
+                            <h3>Experiment</h3>
+                            <p>Apply filters and effects.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-number">03</span>
+                        <div>
+                            <h3>Export</h3>
+                            <p>Download your creation.</p>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </section>
+
+
+            <!-- FILTER LIBRARY -->
+            <section class="filter-library">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">EXPERIMENT WITH YOUR IMAGE</p>
+                        <h2>Explore Filters</h2>
+                        <p>
+                            Select a filter to transform your image.
+                        </p>
+                    </div>
+
+                </div>
+                <div class="slider-panel" id="sliderPanel">
+                    <input
+                        type="range"
+                        class="range-input"
+                        id="rangeInput"
+                        min="-100"
+                        max="100"
+                        value="0"
+                        aria-label="intensity"
+                    />
+                    <span class="value-label" id="valueLabel">50%</span>
+                    <button
+                        type="button"
+                        class="close-btn"
+                        id="closeSliderBtn"
+                        aria-label="Collapse slider"
+                    >
+                        &times;
+                    </button>
+                </div>
+
+                <!--ADJUSTMENT-->
+                <div class="filter-category">
+
+                    <h3 class="category-title">
+                        <span class="category-dot purple"></span>
+                        Adjustments
+                    </h3>
+
+                    <div class="filter-grid">
+
+                        <button class="filter-card"
+                                data-filter="brightness">
+
+                            <span class="filter-art art-brightness"></span>
+
+                            <span class="filter-details">
+                                <strong>Brightness</strong>
+                                <small>Light adjustment</small>
+                            </span>
+
+                        </button>
+
+                        <button class="filter-card"
+                                data-filter="contrast">
+
+                            <span class="filter-art art-contrast"></span>
+
+                            <span class="filter-details">
+                                <strong>Contrast</strong>
+                                <small>Enhance details</small>
+                            </span>
+
+                        </button>
+
+                        <button class="filter-card"
+                                data-filter="saturation">
+
+                            <span class="filter-art art-saturation"></span>
+
+                            <span class="filter-details">
+                                <strong>Saturation</strong>
+                                <small>Colour intensity</small>
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- BASIC FILTERS -->
+                <div class="filter-category">
+
+                    <h3 class="category-title">
+                        <span class="category-dot purple"></span>
+                        Basic
+                    </h3>
+
+                    <div class="filter-grid">
+
+                        <button class="filter-card"
+                                data-filter="grayscale">
+
+                            <span class="filter-art art-grayscale"></span>
+
+                            <span class="filter-details">
+                                <strong>Grayscale</strong>
+                                <small>Black and white</small>
+                            </span>
+
+                        </button>
+
+
+                        <button class="filter-card"
+                                data-filter="invert">
+
+                            <span class="filter-art art-invert"></span>
+
+                            <span class="filter-details">
+                                <strong>Negative</strong>
+                                <small>Invert colours</small>
+                            </span>
+
+                        </button>
+
+
+                        <button class="filter-card"
+                                data-filter="sepia">
+
+                            <span class="filter-art art-sepia"></span>
+
+                            <span class="filter-details">
+                                <strong>Sepia</strong>
+                                <small>Vintage appearance</small>
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COLOR FILTERS -->
+                <div class="filter-category">
+
+                    <h3 class="category-title">
+                        <span class="category-dot blue"></span>
+                        Colour Lab
+                    </h3>
+
+                    <div class="filter-grid">
+
+                        <button class="filter-card"
+                                data-filter="red-channel">
+
+                            <span class="filter-art art-red"></span>
+
+                            <span class="filter-details">
+                                <strong>Red Channel</strong>
+                                <small>Red component</small>
+                            </span>
+
+                        </button>
+
+
+                        <button class="filter-card"
+                                data-filter="green-channel">
+
+                            <span class="filter-art art-green"></span>
+
+                            <span class="filter-details">
+                                <strong>Green Channel</strong>
+                                <small>Green component</small>
+                            </span>
+
+                        </button>
+
+
+                        <button class="filter-card"
+                                data-filter="blue-channel">
+
+                            <span class="filter-art art-blue"></span>
+
+                            <span class="filter-details">
+                                <strong>Blue Channel</strong>
+                                <small>Blue component</small>
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PIXEL EFFECTS -->
+                <div class="filter-category">
+
+                    <h3 class="category-title">
+                        <span class="category-dot orange"></span>
+                        Pixel Effects
+                    </h3>
+
+                    <div class="filter-grid">
+
+                        <button class="filter-card"
+                                data-filter="pixelate">
+
+                            <span class="filter-art art-pixelate"></span>
+
+                            <span class="filter-details">
+                                <strong>Pixelate</strong>
+                                <small>Pixelated appearance</small>
+                            </span>
+
+                        </button>
+
+
+                        <button class="filter-card"
+                                data-filter="posterize">
+
+                            <span class="filter-art art-posterize"></span>
+
+                            <span class="filter-details">
+                                <strong>Posterize</strong>
+                                <small>Reduce colour levels</small>
+                            </span>
+
+                        </button>
+
+
+                        <button class="filter-card"
+                                data-filter="pixel-sort">
+
+                            <span class="filter-art art-sort"></span>
+
+                            <span class="filter-details">
+                                <strong>Pixel Sort</strong>
+                                <small>Rearrange pixels</small>
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+                
+
+            </section>
+
+
+            <!-- ASCII OUTPUT -->
+            <section class="panel ascii-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">TEXT REPRESENTATION</p>
+                        <h2>ASCII Preview</h2>
+                    </div>
+                </div>
+
+                <pre id="ascii">Upload an image to generate its ASCII representation.</pre>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>PixelLab © 2026 · Made for pixel enthusiasts.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
